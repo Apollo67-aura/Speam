@@ -1,24 +1,4 @@
 * {
-}
-
-.community-box {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
-
-.community-card {
-    background: #121c26;
-    padding: 30px;
-    border-radius: 20px;
-}
-
-footer {
-    background: #05080d;
-    padding: 50px 5%;
-}
-
-.footer-content {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;

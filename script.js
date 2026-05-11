@@ -1,70 +1,65 @@
 const games = [
     {
         id: 1,
-        title: "Cyber Future",
+        title: "Cyber Nexus 2077",
         category: "FPS",
-        price: 199,
+        price: 249,
         image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070",
-        description: "Um jogo futurista extremamente imersivo.",
-        requirements: "RTX 3060 / 16GB RAM"
+        description: "Entre em uma metrópole cyberpunk dominada por corporações e hackers.",
+        requirements: "RTX 3060 / 16GB RAM / i7",
+        rating: "9.5"
     },
     {
         id: 2,
-        title: "Dark Racer",
+        title: "Midnight Racers",
         category: "Corrida",
-        price: 149,
-        image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071",
-        description: "Corridas ilegais em cidades neon.",
-        requirements: "GTX 1660 / 8GB RAM"
+        price: 189,
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070",
+        description: "Corridas ilegais em cidades iluminadas por neon durante a madrugada.",
+        requirements: "GTX 1660 / 8GB RAM",
+        rating: "9.0"
     },
     {
         id: 3,
-        title: "Night Survival",
+        title: "Dark Infection",
         category: "Terror",
-        price: 99,
-        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070",
-        description: "Sobreviva ao terror psicológico.",
-        requirements: "RTX 2060 / 12GB RAM"
+        price: 129,
+        image: "https://images.unsplash.com/photo-1520034475321-cbe63696469a?q=80&w=1974",
+        description: "Sobreviva a um hospital abandonado tomado por criaturas mutantes.",
+        requirements: "RTX 2060 / 12GB RAM",
+        rating: "8.8"
+    },
+    {
+        id: 4,
+        title: "Kingdom of Blades",
+        category: "RPG",
+        price: 299,
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=2025",
+        description: "Explore um reino medieval gigantesco cheio de magia e guerras épicas.",
+        requirements: "RTX 4070 / 32GB RAM",
+        rating: "9.8"
+    },
+    {
+        id: 5,
+        title: "Operation Ghost",
+        category: "Ação",
+        price: 219,
+        image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071",
+        description: "Missões táticas secretas em zonas militares ultra perigosas.",
+        requirements: "RTX 3060 / 16GB RAM",
+        rating: "9.2"
+    },
+    {
+        id: 6,
+        title: "Pixel Survivors",
+        category: "Indie",
+        price: 59,
+        image: "https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070",
+        description: "Um indie viciante com sobrevivência, crafting e exploração infinita.",
+        requirements: "GTX 1050 / 8GB RAM",
+        rating: "8.9"
     }
 ];
 
 const gamesContainer = document.getElementById('gamesContainer');
-const libraryContainer = document.getElementById('libraryGames');
-const cartItemsContainer = document.getElementById('cartItems');
-const cartTotal = document.getElementById('cartTotal');
-
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
-let library = JSON.parse(localStorage.getItem('library')) || [];
-
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        document.getElementById('loading-screen').style.display = 'none';
-    }, 2000);
-
-    renderGames();
-    renderLibrary();
-    updateCart();
-});
-
-function renderGames(){
-
-    gamesContainer.innerHTML = '';
-
-    games.forEach(game => {
-
-        gamesContainer.innerHTML += `
-            <div class="game-card">
-                <img src="${game.image}">
-
-                <div class="game-info">
-                    <h3>${game.title}</h3>
-                    <p>${game.category}</p>
-                    <div class="price">R$ ${game.price}</div>
-
-                    <div class="game-buttons">
-                        <button class="buy-btn" onclick="addToCart(${game.id})">Comprar</button>
-                        <button class="library-btn" onclick="addToLibrary(${game.id})">Biblioteca</button>
-                    </div>
-
-                    <div class="game-buttons">
-                
+const libraryCont
