@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speam - Plataforma Gamer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Blur -->
+  <div class="blur-circle blur1"></div>
+  <div class="blur-circle blur2"></div>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>Speam</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#">Loja</a></li>
+        <li><a href="#">Biblioteca</a></li>
+        <li><a href="#">Comunidade</a></li>
+        <li><a href="#">Suporte</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Pesquisar jogos...">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <button class="login-btn">
+          <i class="fa-solid fa-user"></i>
+          Login
+        </button>
+
+        <div class="cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count">0</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Promoções Insanas da Speam</h1>
+      <p>Descubra jogos épicos com descontos incríveis.</p>
+
+      <button class="hero-btn">
+        Explorar Agora
+      </button>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="games-section">
+    <h2 class="section-title">Jogos em Destaque</h2>
+
+    <div class="games-grid" id="gamesGrid">
+
+      <!-- CARD 1 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=1">
+        <div class="game-info">
+          <h3>Cyber Legends</h3>
+
+          <div class="price-area">
+            <span class="discount">-50%</span>
+            <span class="price">R$ 79,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Cyber Legends"
+            data-price="79.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=2">
+        <div class="game-info">
+          <h3>Shadow Arena</h3>
+
+          <div class="price-area">
+            <span class="discount">-30%</span>
+            <span class="price">R$ 59,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Shadow Arena"
+            data-price="59.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=3">
+        <div class="game-info">
+          <h3>Galaxy Strike</h3>
+
+          <div class="price-area">
+            <span class="discount">-45%</span>
+            <span class="price">R$ 99,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Galaxy Strike"
+            data-price="99.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=4">
+        <div class="game-info">
+          <h3>War Protocol</h3>
+
+          <div class="price-area">
+            <span class="discount">-20%</span>
+            <span class="price">R$ 39,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="War Protocol"
+            data-price="39.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=5">
+        <div class="game-info">
+          <h3>Racing Heat</h3>
+
+          <div class="price-area">
+            <span class="discount">-60%</span>
+            <span class="price">R$ 29,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Racing Heat"
+            data-price="29.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=6">
+        <div class="game-info">
+          <h3>Ghost Survivor</h3>
+
+          <div class="price-area">
+            <span class="discount">-15%</span>
+            <span class="price">R$ 119,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Ghost Survivor"
+            data-price="119.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=7">
+        <div class="game-info">
+          <h3>Pixel Kingdom</h3>
+
+          <div class="price-area">
+            <span class="discount">-40%</span>
+            <span class="price">R$ 49,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Pixel Kingdom"
+            data-price="49.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="game-card">
+        <img src="https://picsum.photos/400/220?random=8">
+        <div class="game-info">
+          <h3>Nova Drift X</h3>
+
+          <div class="price-area">
+            <span class="discount">-70%</span>
+            <span class="price">R$ 19,90</span>
+          </div>
+
+          <button class="buy-btn"
+            data-name="Nova Drift X"
+            data-price="19.90">
+            Comprar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+
+      <div class="footer-logo">
+        <h2>Speam</h2>
+        <p>A nova geração gamer.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+      </div>
+
+      <div class="socials">
+        <i class="fab fa-discord"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-x-twitter"></i>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
