@@ -1,258 +1,78 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Speam - Plataforma Gamer</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- Background Blur -->
-  <div class="blur-circle blur1"></div>
-  <div class="blur-circle blur2"></div>
-
-  <!-- NAVBAR -->
-  <header>
-    <nav class="navbar">
-      <div class="logo">
-        <i class="fa-solid fa-gamepad"></i>
-        <span>Speam</span>
-      </div>
-
-      <ul class="nav-links">
-        <li><a href="#">Loja</a></li>
-        <li><a href="#">Biblioteca</a></li>
-        <li><a href="#">Comunidade</a></li>
-        <li><a href="#">Suporte</a></li>
-      </ul>
-
-      <div class="nav-right">
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Pesquisar jogos...">
-          <i class="fa-solid fa-magnifying-glass"></i>
+        <div class="mobile-menu" id="mobileMenu">
+            ☰
         </div>
-
-        <button class="login-btn">
-          <i class="fa-solid fa-user"></i>
-          Login
-        </button>
-
-        <div class="cart">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <span id="cart-count">0</span>
-        </div>
-      </div>
     </nav>
-  </header>
+</header>
 
-  <!-- HERO -->
-  <section class="hero">
+<section class="hero">
     <div class="hero-content">
-      <h1>Promoções Insanas da Speam</h1>
-      <p>Descubra jogos épicos com descontos incríveis.</p>
-
-      <button class="hero-btn">
-        Explorar Agora
-      </button>
+        <h1>OS MAIORES JOGOS ESTÃO AQUI</h1>
+        <p>Explore milhares de jogos AAA em uma plataforma premium.</p>
+        <button>Explorar Loja</button>
     </div>
-  </section>
+</section>
 
-  <!-- GAMES -->
-  <section class="games-section">
-    <h2 class="section-title">Jogos em Destaque</h2>
+<section class="section">
+    <h2>Destaques</h2>
+    <div class="games-grid" id="gamesContainer"></div>
+</section>
 
-    <div class="games-grid" id="gamesGrid">
+<section class="section biblioteca" id="biblioteca">
+    <h2>Sua Biblioteca</h2>
+    <div id="libraryGames" class="games-grid"></div>
+</section>
 
-      <!-- CARD 1 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=1">
-        <div class="game-info">
-          <h3>Cyber Legends</h3>
+<section class="section comunidade" id="comunidade">
+    <h2>Comunidade</h2>
 
-          <div class="price-area">
-            <span class="discount">-50%</span>
-            <span class="price">R$ 79,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Cyber Legends"
-            data-price="79.90">
-            Comprar
-          </button>
+    <div class="community-box">
+        <div class="community-card">
+            <h3>Jogando Agora</h3>
+            <p>Mais de 1.2 milhões de jogadores online.</p>
         </div>
-      </div>
 
-      <!-- CARD 2 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=2">
-        <div class="game-info">
-          <h3>Shadow Arena</h3>
-
-          <div class="price-area">
-            <span class="discount">-30%</span>
-            <span class="price">R$ 59,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Shadow Arena"
-            data-price="59.90">
-            Comprar
-          </button>
+        <div class="community-card">
+            <h3>Conquistas</h3>
+            <p>Desbloqueie badges e recompensas exclusivas.</p>
         </div>
-      </div>
 
-      <!-- CARD 3 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=3">
-        <div class="game-info">
-          <h3>Galaxy Strike</h3>
-
-          <div class="price-area">
-            <span class="discount">-45%</span>
-            <span class="price">R$ 99,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Galaxy Strike"
-            data-price="99.90">
-            Comprar
-          </button>
+        <div class="community-card">
+            <h3>Torneios</h3>
+            <p>Participe de eventos competitivos semanais.</p>
         </div>
-      </div>
-
-      <!-- CARD 4 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=4">
-        <div class="game-info">
-          <h3>War Protocol</h3>
-
-          <div class="price-area">
-            <span class="discount">-20%</span>
-            <span class="price">R$ 39,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="War Protocol"
-            data-price="39.90">
-            Comprar
-          </button>
-        </div>
-      </div>
-
-      <!-- CARD 5 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=5">
-        <div class="game-info">
-          <h3>Racing Heat</h3>
-
-          <div class="price-area">
-            <span class="discount">-60%</span>
-            <span class="price">R$ 29,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Racing Heat"
-            data-price="29.90">
-            Comprar
-          </button>
-        </div>
-      </div>
-
-      <!-- CARD 6 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=6">
-        <div class="game-info">
-          <h3>Ghost Survivor</h3>
-
-          <div class="price-area">
-            <span class="discount">-15%</span>
-            <span class="price">R$ 119,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Ghost Survivor"
-            data-price="119.90">
-            Comprar
-          </button>
-        </div>
-      </div>
-
-      <!-- CARD 7 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=7">
-        <div class="game-info">
-          <h3>Pixel Kingdom</h3>
-
-          <div class="price-area">
-            <span class="discount">-40%</span>
-            <span class="price">R$ 49,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Pixel Kingdom"
-            data-price="49.90">
-            Comprar
-          </button>
-        </div>
-      </div>
-
-      <!-- CARD 8 -->
-      <div class="game-card">
-        <img src="https://picsum.photos/400/220?random=8">
-        <div class="game-info">
-          <h3>Nova Drift X</h3>
-
-          <div class="price-area">
-            <span class="discount">-70%</span>
-            <span class="price">R$ 19,90</span>
-          </div>
-
-          <button class="buy-btn"
-            data-name="Nova Drift X"
-            data-price="19.90">
-            Comprar
-          </button>
-        </div>
-      </div>
-
     </div>
-  </section>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
+<footer>
     <div class="footer-content">
+        <h2>SPEAM</h2>
 
-      <div class="footer-logo">
-        <h2>Speam</h2>
-        <p>A nova geração gamer.</p>
-      </div>
+        <div class="footer-links">
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Termos</a>
+            <a href="#">Suporte</a>
+        </div>
 
-      <div class="footer-links">
-        <a href="#">Termos</a>
-        <a href="#">Privacidade</a>
-        <a href="#">Contato</a>
-      </div>
-
-      <div class="socials">
-        <i class="fab fa-discord"></i>
-        <i class="fab fa-instagram"></i>
-        <i class="fab fa-youtube"></i>
-        <i class="fab fa-x-twitter"></i>
-      </div>
-
+        <div class="socials">
+            <a href="https://instagram.com/apollomk7" target="_blank">Instagram</a>
+        </div>
     </div>
-  </footer>
+</footer>
 
-  <script src="script.js"></script>
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <h2>Carrinho</h2>
+        <div id="cartItems"></div>
+        <h3 id="cartTotal">Total: R$ 0</h3>
+        <button onclick="closeCart()">Fechar</button>
+    </div>
+</div>
+
+<div class="game-modal" id="gameModal">
+    <div class="game-modal-content" id="gameModalContent"></div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

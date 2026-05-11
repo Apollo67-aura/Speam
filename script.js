@@ -1,98 +1,70 @@
-// Carrinho LocalStorage
+const games = [
+    {
+        id: 1,
+        title: "Cyber Future",
+        category: "FPS",
+        price: 199,
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070",
+        description: "Um jogo futurista extremamente imersivo.",
+        requirements: "RTX 3060 / 16GB RAM"
+    },
+    {
+        id: 2,
+        title: "Dark Racer",
+        category: "Corrida",
+        price: 149,
+        image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071",
+        description: "Corridas ilegais em cidades neon.",
+        requirements: "GTX 1660 / 8GB RAM"
+    },
+    {
+        id: 3,
+        title: "Night Survival",
+        category: "Terror",
+        price: 99,
+        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070",
+        description: "Sobreviva ao terror psicológico.",
+        requirements: "RTX 2060 / 12GB RAM"
+    }
+];
 
-let cart = JSON.parse(localStorage.getItem("speamCart")) || [];
+const gamesContainer = document.getElementById('gamesContainer');
+const libraryContainer = document.getElementById('libraryGames');
+const cartItemsContainer = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
 
-const cartCount = document.getElementById("cart-count");
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let library = JSON.parse(localStorage.getItem('library')) || [];
 
-function updateCart(){
-  cartCount.innerText = cart.length;
-
-  localStorage.setItem("speamCart", JSON.stringify(cart));
-}
-
-updateCart();
-
-// Botões comprar
-
-const buyButtons = document.querySelectorAll(".buy-btn");
-
-buyButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const game = {
-      name: button.dataset.name,
-      price: button.dataset.price
-    };
-
-    cart.push(game);
-
-    updateCart();
-
-    button.innerText = "Adicionado!";
-    button.style.background = "#00cc66";
-
+window.addEventListener('load', () => {
     setTimeout(() => {
-      button.innerText = "Comprar";
-      button.style.background = "#00aaff";
-    }, 1500);
+        document.getElementById('loading-screen').style.display = 'none';
+    }, 2000);
 
-  });
-
+    renderGames();
+    renderLibrary();
+    updateCart();
 });
 
-// Pesquisa
+function renderGames(){
 
-const searchInput = document.getElementById("searchInput");
+    gamesContainer.innerHTML = '';
 
-searchInput.addEventListener("keyup", () => {
+    games.forEach(game => {
 
-  const value = searchInput.value.toLowerCase();
+        gamesContainer.innerHTML += `
+            <div class="game-card">
+                <img src="${game.image}">
 
-  const cards = document.querySelectorAll(".game-card");
+                <div class="game-info">
+                    <h3>${game.title}</h3>
+                    <p>${game.category}</p>
+                    <div class="price">R$ ${game.price}</div>
 
-  cards.forEach(card => {
+                    <div class="game-buttons">
+                        <button class="buy-btn" onclick="addToCart(${game.id})">Comprar</button>
+                        <button class="library-btn" onclick="addToLibrary(${game.id})">Biblioteca</button>
+                    </div>
 
-    const title = card.querySelector("h3").innerText.toLowerCase();
-
-    if(title.includes(value)){
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
-
-  });
-
-});
-
-// Scroll Animation
-
-const observer = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
-
-  });
-
-});
-
-document.querySelectorAll(".game-card").forEach(card => {
-  observer.observe(card);
-});
-
-// Hero Animation
-
-const heroTitle = document.querySelector(".hero h1");
-
-setInterval(() => {
-
-  heroTitle.style.opacity = "0.7";
-
-  setTimeout(() => {
-    heroTitle.style.opacity = "1";
-  }, 500);
-
-}, 2000);
+                    <div class="game-buttons">
+                
